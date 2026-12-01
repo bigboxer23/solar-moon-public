@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 import customFieldName from '../../assets/docs/mapping/customFieldName.jpg';
 import mappingLink from '../../assets/docs/mapping/mappingLink.jpg';
@@ -8,7 +8,7 @@ export default function Mapping() {
   return (
     <div>
       <div className='mb-8 flex text-2xl font-bold sm:text-4xl'>
-        Mapping data from your 
+        Mapping data from your{'\u00a0'}
         <span className='text-brand-primary'>devices</span>
       </div>
       <div>
@@ -34,7 +34,7 @@ export default function Mapping() {
         <Step
           content={
             <div>
-              Navigate to 
+              Navigate to{'\u00a0'}
               <Link
                 className='text-brand-primary underline'
                 to='https://app.solarmoonanalytics.com/mapping'
@@ -45,7 +45,7 @@ export default function Mapping() {
               manage page.
               <img
                 alt='brand'
-                className='object-fill pe-8 ps-3 pt-4'
+                className='object-fill ps-3 pe-8 pt-4'
                 src={mappingLink}
               />
             </div>
@@ -69,7 +69,7 @@ export default function Mapping() {
               Note: mapping names need to be unique and cannot be duplicated.
               <img
                 alt='brand'
-                className='object-fill pe-8 ps-3 pt-4'
+                className='object-fill ps-3 pe-8 pt-4'
                 src={customFieldName}
               />
             </div>

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 import Step from './Step';
 
@@ -17,7 +17,7 @@ export default function DeviceData() {
                 display data and manage alerts. The 5 primary fields collected
                 are:
               </div>
-              <div className='mb-4 ms-4'>
+              <div className='ms-4 mb-4'>
                 <ul className='list-disc'>
                   <li>
                     Current{' '}
@@ -50,7 +50,7 @@ export default function DeviceData() {
                 the above names. However, there are a number of additional
                 accepted names for these fields:
               </div>
-              <div className='mb-4 ms-4'>
+              <div className='ms-4 mb-4'>
                 <ul className='list-disc'>
                   <li>
                     Current

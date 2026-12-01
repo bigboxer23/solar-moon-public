@@ -3,15 +3,15 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import AccountVerified from '../../../components/account/AccountVerified';
 
 // Mock Button component to focus on AccountVerified logic
-jest.mock('../../../components/common/Button', () => {
-  return function MockButton({ children, onClick, className, variant }) {
+vi.mock('../../../components/common/Button', () => ({
+  default: function MockButton({ children, onClick, className, variant }) {
     return (
       <button className={className} data-variant={variant} onClick={onClick}>
         {children}
       </button>
     );
-  };
-});
+  },
+}));
 
 // Mock window.location.href
 delete window.location;
@@ -116,7 +116,7 @@ describe('AccountVerified Component', () => {
       const contentDiv = container.querySelector('.fade-in');
       expect(contentDiv).toHaveClass(
         'sm:mx-5',
-        'sm:max-w-[55rem]',
+        'sm:max-w-220',
         'sm:rounded-lg',
         'sm:p-8',
       );

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 import editingFTP from '../../assets/docs/connecting_sma/editingFTP.jpg';
 import FTPPage from '../../assets/docs/connecting_sma/FTPPage.jpg';
@@ -33,7 +33,7 @@ export default function ConnectingSMADevices() {
               &nbsp;section. Click the edit button.
               <img
                 alt='ftp page'
-                className='object-fill py-6 pe-6 ps-3'
+                className='object-fill py-6 ps-3 pe-6'
                 src={FTPPage}
               />
             </div>
@@ -88,7 +88,7 @@ export default function ConnectingSMADevices() {
               </ul>
               <img
                 alt='editing ftp'
-                className='object-fill py-6 pe-6 ps-3'
+                className='object-fill py-6 ps-3 pe-6'
                 src={editingFTP}
               />
             </div>
@@ -132,7 +132,7 @@ export default function ConnectingSMADevices() {
               back to the default timezone set on the user profile.
               <img
                 alt='editing ftp'
-                className='object-fill py-6 pe-6 ps-3'
+                className='object-fill py-6 ps-3 pe-6'
                 src={location}
               />
             </div>

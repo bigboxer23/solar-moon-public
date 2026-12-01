@@ -2,11 +2,17 @@ import { fireEvent, render, screen } from '@testing-library/react';
 
 import AccountActivationError from '../../../components/account/AccountActivationError';
 
-jest.mock('react-router-dom');
+vi.mock('react-router');
 
 // Mock Button component to focus on AccountActivationError logic
-jest.mock('../../../components/common/Button', () => {
-  return function MockButton({ children, onClick, className, variant, type }) {
+vi.mock('../../../components/common/Button', () => ({
+  default: function MockButton({
+    children,
+    onClick,
+    className,
+    variant,
+    type,
+  }) {
     return (
       <button
         className={className}
@@ -17,8 +23,8 @@ jest.mock('../../../components/common/Button', () => {
         {children}
       </button>
     );
-  };
-});
+  },
+}));
 
 // Mock window.location.href
 delete window.location;
@@ -118,7 +124,7 @@ describe('AccountActivationError Component', () => {
         'p-6',
         'shadow-panel',
         'sm:mx-5',
-        'sm:max-w-[55rem]',
+        'sm:max-w-220',
         'sm:rounded-lg',
         'sm:p-8',
         'dark:bg-gray-800',
@@ -162,7 +168,7 @@ describe('AccountActivationError Component', () => {
       const contentDiv = container.querySelector('.fade-in');
       expect(contentDiv).toHaveClass(
         'sm:mx-5',
-        'sm:max-w-[55rem]',
+        'sm:max-w-220',
         'sm:rounded-lg',
         'sm:p-8',
       );

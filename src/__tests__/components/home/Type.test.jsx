@@ -3,8 +3,8 @@ import { render } from '@testing-library/react';
 import Type from '../../../components/home/Type';
 
 // Mock Typewriter component since it has complex animation logic
-jest.mock('typewriter-effect', () => {
-  return function MockTypewriter({ options }) {
+vi.mock('typewriter-effect', () => ({
+  default: function MockTypewriter({ options }) {
     return (
       <div data-testid='typewriter'>
         {options.strings.map((string, index) => (
@@ -14,8 +14,8 @@ jest.mock('typewriter-effect', () => {
         ))}
       </div>
     );
-  };
-});
+  },
+}));
 
 describe('Type Component', () => {
   it('renders without crashing', () => {

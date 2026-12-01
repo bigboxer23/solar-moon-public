@@ -24,7 +24,7 @@ export default function PricingPage() {
             label2='mo'
             label3=''
             price={40}
-            priceId={process.env.REACT_APP_PRICE_MO}
+            priceId={import.meta.env.VITE_PRICE_MO}
             setCount={setMonCount}
           />
           <PriceTile
@@ -34,11 +34,11 @@ export default function PricingPage() {
             label2='yr'
             label3='Save 10%!'
             price={432}
-            priceId={process.env.REACT_APP_PRICE_YR}
+            priceId={import.meta.env.VITE_PRICE_YR}
             setCount={setYearCount}
           />
         </div>
-        <div className='fade-in my-8 w-[25rem] max-w-full rounded-lg bg-white p-6 shadow-panel sm:w-[55rem] sm:p-8 dark:bg-gray-800'>
+        <div className='fade-in my-8 w-100 max-w-full rounded-lg bg-white p-6 shadow-panel sm:w-220 sm:p-8 dark:bg-gray-800'>
           <div>
             <div className='align-self-start mb-4 text-lg font-extrabold text-brand-primary'>
               Plans include

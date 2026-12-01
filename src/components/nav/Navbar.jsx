@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { FaBars } from 'react-icons/fa';
 import { FaXmark } from 'react-icons/fa6';
 import { LuSun } from 'react-icons/lu';
-import { NavLink, useLocation, useMatch } from 'react-router-dom';
+import { NavLink, useLocation, useMatch } from 'react-router';
 import { useOnClickOutside } from 'usehooks-ts';
 
 import logo from '../../assets/logo.svg';
@@ -63,7 +63,7 @@ export default function Navbar() {
 
   return (
     <>
-      <div className='Navbar flex h-[4.5rem] w-full items-center justify-between border-b border-text-secondary bg-brand-primary-light sm:h-[6.25rem] dark:border-b-0 dark:bg-gray-950 dark:text-gray-100'>
+      <div className='Navbar flex h-18 w-full items-center justify-between border-b border-text-secondary bg-brand-primary-light sm:h-25 dark:border-b-0 dark:bg-gray-950 dark:text-gray-100'>
         <NavLink className='flex items-center justify-center' to='/'>
           <img
             alt='brand'
@@ -129,7 +129,7 @@ export default function Navbar() {
       </div>
       <div
         className={classNames(
-          'NavbarSlideMenu fixed top-0 right-0 h-screen w-3/4 bg-white shadow-panel z-10 transition-all duration-300 ease-in-out pl-10 pt-6 pr-6',
+          'NavbarSlideMenu fixed top-0 right-0 z-10 h-screen w-3/4 bg-white pt-6 pr-6 pl-10 shadow-panel transition-all duration-300 ease-in-out',
           {
             'translate-x-0': slideMenuOpen,
             'translate-x-full': !slideMenuOpen,
@@ -163,8 +163,9 @@ export default function Navbar() {
           {match && (
             <NavLink
               className={({ isActive }) =>
-                'ms-4 text-sm ' +
-                (isActive ? slideMenuActiveLinkStyle : slideMenuLinkStyle)
+                `ms-4 text-sm ${
+                  isActive ? slideMenuActiveLinkStyle : slideMenuLinkStyle
+                }`
               }
               to='/docs/gettingStarted'
             >
@@ -174,8 +175,9 @@ export default function Navbar() {
           {match && (
             <NavLink
               className={({ isActive }) =>
-                'ms-4 text-sm ' +
-                (isActive ? slideMenuActiveLinkStyle : slideMenuLinkStyle)
+                `ms-4 text-sm ${
+                  isActive ? slideMenuActiveLinkStyle : slideMenuLinkStyle
+                }`
               }
               to='/docs/connectingDevice'
             >
@@ -185,8 +187,9 @@ export default function Navbar() {
           {match && (
             <NavLink
               className={({ isActive }) =>
-                'ms-4 text-sm ' +
-                (isActive ? slideMenuActiveLinkStyle : slideMenuLinkStyle)
+                `ms-4 text-sm ${
+                  isActive ? slideMenuActiveLinkStyle : slideMenuLinkStyle
+                }`
               }
               to='/docs/connectingSMADevices'
             >
@@ -196,8 +199,9 @@ export default function Navbar() {
           {match && (
             <NavLink
               className={({ isActive }) =>
-                'ms-4 text-sm ' +
-                (isActive ? slideMenuActiveLinkStyle : slideMenuLinkStyle)
+                `ms-4 text-sm ${
+                  isActive ? slideMenuActiveLinkStyle : slideMenuLinkStyle
+                }`
               }
               to='/docs/sortingDevices'
             >
@@ -207,8 +211,9 @@ export default function Navbar() {
           {match && (
             <NavLink
               className={({ isActive }) =>
-                'ms-4 text-sm ' +
-                (isActive ? slideMenuActiveLinkStyle : slideMenuLinkStyle)
+                `ms-4 text-sm ${
+                  isActive ? slideMenuActiveLinkStyle : slideMenuLinkStyle
+                }`
               }
               to='/docs/deviceData'
             >
@@ -218,8 +223,9 @@ export default function Navbar() {
           {match && (
             <NavLink
               className={({ isActive }) =>
-                'ms-4 text-sm ' +
-                (isActive ? slideMenuActiveLinkStyle : slideMenuLinkStyle)
+                `ms-4 text-sm ${
+                  isActive ? slideMenuActiveLinkStyle : slideMenuLinkStyle
+                }`
               }
               to='/docs/mapping'
             >

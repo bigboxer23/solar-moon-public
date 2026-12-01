@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 
 import AccessKeyStep from '../../../components/docs/AccessKeyStep';
 
-jest.mock('react-router-dom');
+vi.mock('react-router');
 
 describe('AccessKeyStep Component', () => {
   it('renders without crashing', () => {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink, useMatch } from 'react-router-dom';
+import { NavLink, useMatch } from 'react-router';
 
 import ConnectingDevice from './ConnectingDevice';
 import ConnectingSMADevices from './ConnectingSMADevices';
@@ -14,15 +14,14 @@ export default function Docs() {
 
   return (
     <main className='docs flex w-full flex-col items-center bg-brand-primary-light sm:p-8 dark:bg-gray-950'>
-      <div className='fade-in mx-2 my-8 flex w-[75rem] max-w-full bg-white p-6 shadow-panel sm:mx-5 sm:rounded-lg sm:p-8 dark:bg-gray-800 dark:text-gray-100'>
+      <div className='fade-in mx-2 my-8 flex w-300 max-w-full bg-white p-6 shadow-panel sm:mx-5 sm:rounded-lg sm:p-8 dark:bg-gray-800 dark:text-gray-100'>
         <div className='toc hidden min-w-40 flex-col space-y-1 sm:flex'>
-          <div className='mb-4 flex text-lg font-bold'>Topics</div>
+          <div className='mb-5 flex text-lg font-bold'>Topics</div>
 
           <NavLink
-            className={
-              (docName === undefined ? 'active ' : '') +
-              'group flex items-center rounded-md text-sm transition-all duration-150 hover:bg-neutral-100 dark:hover:bg-gray-700 sm:p-2'
-            }
+            className={`${
+              docName === undefined ? 'active ' : ''
+            }group flex items-center rounded-md text-sm transition-all duration-150 hover:bg-neutral-100 sm:p-2 dark:hover:bg-gray-700`}
             to='/docs/gettingStarted'
           >
             Getting Started

@@ -3,8 +3,8 @@ import { render, screen } from '@testing-library/react';
 import Features from '../../../components/home/Features';
 
 // Mock FeatureCard component to simplify testing
-jest.mock('../../../components/home/FeatureCard', () => {
-  return function MockFeatureCard({ title, description, imgPath }) {
+vi.mock('../../../components/home/FeatureCard', () => ({
+  default: function MockFeatureCard({ title, description, imgPath }) {
     return (
       <div data-testid='feature-card'>
         <h3>{title}</h3>
@@ -12,10 +12,17 @@ jest.mock('../../../components/home/FeatureCard', () => {
         <img alt={title} src={imgPath} />
       </div>
     );
-  };
-});
+  },
+}));
 
 describe('Features Component', () => {
+  it('keeps the non-breaking space between heading spans', () => {
+    render(<Features />);
+
+    const heading = screen.getByText('Features').parentElement;
+    expect(heading.textContent).toBe('Solar Moon Analytics\u00a0Features');
+  });
+
   it('renders the main heading with logo', () => {
     render(<Features />);
 
@@ -67,7 +74,7 @@ describe('Features Component', () => {
     const { container } = render(<Features />);
 
     const mainDiv = container.firstChild;
-    expect(mainDiv).toHaveClass('max-w-[75rem]', 'p-4', 'sm:p-12');
+    expect(mainDiv).toHaveClass('max-w-300', 'p-4', 'sm:p-12');
   });
 
   it('applies correct styling to header section', () => {

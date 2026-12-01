@@ -2,10 +2,10 @@ import { render, screen } from '@testing-library/react';
 
 import Footer from '../../components/Footer';
 
-jest.mock('react-router-dom');
+vi.mock('react-router');
 
 // Mock react-icons
-jest.mock('react-icons/md', () => ({
+vi.mock('react-icons/md', () => ({
   MdOutlineEmail: () => <span data-testid='email-icon'>Email Icon</span>,
 }));
 
@@ -79,12 +79,12 @@ describe('Footer Component', () => {
       const { container } = render(<Footer />);
 
       const mainContainer = container.querySelector(
-        '.flex.w-\\[55rem\\].flex-col.sm\\:flex-row',
+        '.flex.w-220.flex-col.sm\\:flex-row',
       );
       expect(mainContainer).toBeInTheDocument();
       expect(mainContainer).toHaveClass(
         'flex',
-        'w-[55rem]',
+        'w-220',
         'flex-col',
         'sm:flex-row',
       );
@@ -195,25 +195,21 @@ describe('Footer Component', () => {
   describe('Dynamic Content', () => {
     it('updates copyright year dynamically', () => {
       // Mock Date to test year calculation
-      const mockDate = new Date('2025-06-15');
-      jest.spyOn(global, 'Date').mockImplementation(() => mockDate);
-      jest.spyOn(mockDate, 'getFullYear').mockReturnValue(2025);
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date('2025-06-15T12:00:00'));
 
       render(<Footer />);
 
       expect(
         screen.getByText('© 2025 Solar Moon Analytics, LLC'),
       ).toBeInTheDocument();
-
-      // Restore Date mock
-      global.Date.mockRestore();
+      vi.useRealTimers();
     });
 
     it('handles different years correctly', () => {
       // Test with a different year
-      const mockDate = new Date('2030-12-31');
-      jest.spyOn(global, 'Date').mockImplementation(() => mockDate);
-      jest.spyOn(mockDate, 'getFullYear').mockReturnValue(2030);
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date('2030-12-31T12:00:00'));
 
       render(<Footer />);
 
@@ -221,7 +217,7 @@ describe('Footer Component', () => {
         screen.getByText('© 2030 Solar Moon Analytics, LLC'),
       ).toBeInTheDocument();
 
-      global.Date.mockRestore();
+      vi.useRealTimers();
     });
   });
 });

@@ -59,7 +59,7 @@ describe('About Component', () => {
       'fade-in',
       'mx-2',
       'my-8',
-      'max-w-[55rem]',
+      'max-w-220',
       'bg-white',
       'p-6',
       'shadow-panel',

@@ -3,8 +3,8 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import PricingPage from '../../../components/pricing/PricingPage';
 
 // Mock PriceTile component to focus on PricingPage logic
-jest.mock('../../../components/pricing/PriceTile', () => {
-  return function MockPriceTile({ label, price, checkoutClicked }) {
+vi.mock('../../../components/pricing/PriceTile', () => ({
+  default: function MockPriceTile({ label, price, checkoutClicked }) {
     return (
       <div data-testid={`price-tile-${label.toLowerCase()}`}>
         <h3>{label}</h3>
@@ -12,8 +12,8 @@ jest.mock('../../../components/pricing/PriceTile', () => {
         <button onClick={() => checkoutClicked()}>Choose {label} Plan</button>
       </div>
     );
-  };
-});
+  },
+}));
 
 // Mock window.location.href
 delete window.location;

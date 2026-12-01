@@ -1,56 +1,55 @@
 import { render, screen } from '@testing-library/react';
+import { useMatch } from 'react-router';
 
 import Docs from '../../../components/docs/Docs';
 
-jest.mock('react-router-dom', () => ({
-  ...jest.requireActual('../../../__mocks__/react-router-dom'),
-  useMatch: jest.fn(),
+vi.mock('react-router', async () => ({
+  ...(await vi.importActual('../../../../__mocks__/react-router')),
+  useMatch: vi.fn(),
 }));
 
 // Mock all child components
-jest.mock('../../../components/docs/ConnectingDevice', () => {
-  return function MockConnectingDevice() {
+vi.mock('../../../components/docs/ConnectingDevice', () => ({
+  default: function MockConnectingDevice() {
     return <div data-testid='connecting-device'>Connecting Device Content</div>;
-  };
-});
+  },
+}));
 
-jest.mock('../../../components/docs/ConnectingSMADevices', () => {
-  return function MockConnectingSMADevices() {
+vi.mock('../../../components/docs/ConnectingSMADevices', () => ({
+  default: function MockConnectingSMADevices() {
     return (
       <div data-testid='connecting-sma-devices'>
         Connecting SMA Devices Content
       </div>
     );
-  };
-});
+  },
+}));
 
-jest.mock('../../../components/docs/DeviceData', () => {
-  return function MockDeviceData() {
+vi.mock('../../../components/docs/DeviceData', () => ({
+  default: function MockDeviceData() {
     return <div data-testid='device-data'>Device Data Content</div>;
-  };
-});
+  },
+}));
 
-jest.mock('../../../components/docs/GettingStarted', () => {
-  return function MockGettingStarted() {
+vi.mock('../../../components/docs/GettingStarted', () => ({
+  default: function MockGettingStarted() {
     return <div data-testid='getting-started'>Getting Started Content</div>;
-  };
-});
+  },
+}));
 
-jest.mock('../../../components/docs/Mapping', () => {
-  return function MockMapping() {
+vi.mock('../../../components/docs/Mapping', () => ({
+  default: function MockMapping() {
     return <div data-testid='mapping'>Mapping Content</div>;
-  };
-});
+  },
+}));
 
-jest.mock('../../../components/docs/OrganizingDevices', () => {
-  return function MockOrganizingDevices() {
+vi.mock('../../../components/docs/OrganizingDevices', () => ({
+  default: function MockOrganizingDevices() {
     return (
       <div data-testid='organizing-devices'>Organizing Devices Content</div>
     );
-  };
-});
-
-const { useMatch } = require('react-router-dom');
+  },
+}));
 
 describe('Docs Component', () => {
   beforeEach(() => {
@@ -84,16 +83,14 @@ describe('Docs Component', () => {
     useMatch.mockReturnValue(null);
     const { container } = render(<Docs />);
 
-    const contentDiv = container.querySelector(
-      '.fade-in.mx-2.my-8.flex.w-\\[75rem\\]',
-    );
+    const contentDiv = container.querySelector('.fade-in.mx-2.my-8.flex.w-300');
     expect(contentDiv).toBeInTheDocument();
     expect(contentDiv).toHaveClass(
       'fade-in',
       'mx-2',
       'my-8',
       'flex',
-      'w-[75rem]',
+      'w-300',
       'max-w-full',
       'bg-white',
       'p-6',
@@ -283,7 +280,7 @@ describe('Docs Component', () => {
 
       // Find the div containing the Topics text with the correct classes
       const { container } = render(<Docs />);
-      const topicsDiv = container.querySelector('.mb-4.flex.text-lg.font-bold');
+      const topicsDiv = container.querySelector('.mb-5.flex.text-lg.font-bold');
       expect(topicsDiv).toBeInTheDocument();
     });
   });

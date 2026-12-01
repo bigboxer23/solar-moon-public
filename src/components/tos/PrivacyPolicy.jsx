@@ -3,7 +3,7 @@ import React from 'react';
 function PrivacyPolicy() {
   return (
     <main className='privacy flex flex-col items-center bg-brand-primary-light dark:bg-gray-950'>
-      <div className='fade-in mx-2 my-8 max-w-[55rem] bg-white p-6 shadow-panel sm:mx-5 sm:rounded-lg sm:p-8 dark:bg-gray-800 dark:text-gray-100'>
+      <div className='fade-in mx-2 my-8 max-w-220 bg-white p-6 shadow-panel sm:mx-5 sm:rounded-lg sm:p-8 dark:bg-gray-800 dark:text-gray-100'>
         <div className='mb-8 flex flex-col items-center'>
           <div className='text-4xl font-bold'>Privacy Policy</div>
           <div className='text-sm text-neutral-500'>
@@ -19,7 +19,7 @@ function PrivacyPolicy() {
           <br />
           <br />
           <span className='text-lg font-bold text-brand-primary'>
-            INFORMATION WE COLLECT 
+            INFORMATION WE COLLECT{'\u00a0'}
           </span>{' '}
           We collect information primarily to provide better services to all of
           our customers. We collect information from Users in a variety of ways,
@@ -54,7 +54,7 @@ function PrivacyPolicy() {
           <br />
           <br />
           <span className='text-lg font-bold text-brand-primary'>
-            HOW WE USE COLLECTED INFORMATION 
+            HOW WE USE COLLECTED INFORMATION{'\u00a0'}
           </span>{' '}
           Solar Moon Analytics LLC collects and uses Users&apos; personal
           information for the following purposes:
@@ -77,7 +77,7 @@ function PrivacyPolicy() {
           <br />
           <br />
           <span className='text-lg font-bold text-brand-primary'>
-            HOW WE PROTECT YOUR INFORMATION 
+            HOW WE PROTECT YOUR INFORMATION{'\u00a0'}
           </span>{' '}
           We adopt appropriate data collection, storage and processing practices
           and security measures to protect against unauthorized access,
@@ -89,7 +89,7 @@ function PrivacyPolicy() {
           <br />
           <br />
           <span className='text-lg font-bold text-brand-primary'>
-            SHARING YOUR PERSONAL INFORMATION 
+            SHARING YOUR PERSONAL INFORMATION{'\u00a0'}
           </span>{' '}
           We do not sell, trade, or rent Users&apos; personal identification
           information to others. We may share generic aggregated demographic
@@ -99,7 +99,7 @@ function PrivacyPolicy() {
           <br />
           <br />
           <span className='text-lg font-bold text-brand-primary'>
-            INTENDED AUDIENCE OF WEBSITES 
+            INTENDED AUDIENCE OF WEBSITES{'\u00a0'}
           </span>{' '}
           Our website is not directed to children under the age of 14. As a
           result, our website does not request or knowingly collect personal
@@ -108,7 +108,7 @@ function PrivacyPolicy() {
           <br />
           <br />
           <span className='text-lg font-bold text-brand-primary'>
-            CHANGES TO THIS PRIVACY POLICY 
+            CHANGES TO THIS PRIVACY POLICY{'\u00a0'}
           </span>
           Solar Moon Analytics LLC has the discretion to update this privacy
           policy at any time. When we do, we will revise the updated date at the
@@ -120,7 +120,7 @@ function PrivacyPolicy() {
           <br />
           <br />
           <span className='text-lg font-bold text-brand-primary'>
-            YOUR ACCEPTANCE OF THESE TERMS 
+            YOUR ACCEPTANCE OF THESE TERMS{'\u00a0'}
           </span>
           By using this Site, you signify your acceptance of this policy. If you
           do not agree to this policy, please do not use our Site. Your
@@ -129,7 +129,7 @@ function PrivacyPolicy() {
           <br />
           <br />
           <span className='text-lg font-bold text-brand-primary'>
-            CONTACTING US 
+            CONTACTING US{'\u00a0'}
           </span>
           If you have any questions about this Privacy Policy, the practices of
           this site, or your dealings with this site, please contact us at:

@@ -47,6 +47,9 @@ export default [
       react: {
         version: 'detect',
       },
+      tailwindcss: {
+        cssConfigPath: './src/styles/tailwind.css',
+      },
     },
     rules: {
       ...react.configs.recommended.rules,
@@ -67,16 +70,33 @@ export default [
       'import/no-duplicates': 'error',
       'import/newline-after-import': 'error',
       'simple-import-sort/imports': 'error',
+
+      // Syntax preferences (matches solar-moon-frontend)
+      'prefer-template': 'error',
+      'prefer-destructuring': 'error',
+      'prefer-arrow-callback': 'error',
+      'no-iterator': 'error',
+      'no-restricted-syntax': 'error',
+      'no-undef': 'error',
+      'prefer-const': 'error',
+      'no-unneeded-ternary': 'error',
+      'no-nested-ternary': 'error',
+      'spaced-comment': ['error', 'always', { markers: ['/'] }],
+      'no-new-wrappers': 'error',
+      camelcase: 'error',
+      'no-restricted-globals': 'error',
     },
   },
   {
     files: [
       '**/__tests__/**/*.{js,jsx,ts,tsx}',
       '**/*.{test,spec}.{js,jsx,ts,tsx}',
+      '__mocks__/**/*.{js,jsx}',
+      'src/setupTests.js',
     ],
     languageOptions: {
       globals: {
-        jest: 'readonly',
+        vi: 'readonly',
         describe: 'readonly',
         it: 'readonly',
         test: 'readonly',

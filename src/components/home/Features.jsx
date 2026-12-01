@@ -11,12 +11,13 @@ import FeatureCard from './FeatureCard';
 
 export default function Features() {
   return (
-    <div className='max-w-[75rem] p-4 sm:p-12'>
+    <div className='max-w-300 p-4 sm:p-12'>
       <div className='flex flex-wrap items-center text-xl font-bold sm:flex-nowrap sm:text-4xl'>
         <div className='me-4 w-8 sm:w-24'>
           <img alt='brand' className='object-fill' src={logo} />
         </div>
-        <span className='whitespace-nowrap'>Solar Moon Analytics</span> 
+        <span className='whitespace-nowrap'>Solar Moon Analytics</span>
+        {'\u00a0'}
         <span className='whitespace-nowrap text-brand-primary'>Features</span>
       </div>
       <div className='my-8 flex flex-wrap justify-around sm:my-12'>

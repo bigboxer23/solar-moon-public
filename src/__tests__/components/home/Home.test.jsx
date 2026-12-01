@@ -3,23 +3,23 @@ import { render, screen } from '@testing-library/react';
 import Home from '../../../components/home/Home';
 
 // Mock child components to focus on Home component logic
-jest.mock('../../../components/home/Features', () => {
-  return function MockFeatures() {
+vi.mock('../../../components/home/Features', () => ({
+  default: function MockFeatures() {
     return <div data-testid='features'>Features Component</div>;
-  };
-});
+  },
+}));
 
-jest.mock('../../../components/home/Type', () => {
-  return function MockType() {
+vi.mock('../../../components/home/Type', () => ({
+  default: function MockType() {
     return <div data-testid='type'>Type Component</div>;
-  };
-});
+  },
+}));
 
-jest.mock('react-parallax-tilt', () => {
-  return function MockTilt({ children }) {
+vi.mock('react-parallax-tilt', () => ({
+  default: function MockTilt({ children }) {
     return <div data-testid='tilt'>{children}</div>;
-  };
-});
+  },
+}));
 
 describe('Home Component', () => {
   it('renders the main welcome message', () => {

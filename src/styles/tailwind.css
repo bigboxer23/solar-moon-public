@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+
+@source "../**/*.{jsx,js}";
+
+@theme {
+  --color-brand-primary: #5178c2;
+  --color-brand-primary-light: #eef2f9;
+  --color-brand-secondary: #f6ce46;
+  --color-text-secondary: #a9a9a9;
+  --color-danger: #b00020;
+  --color-border-color: #a9a9a9;
+  --color-grid-background-alt: #f5f5f5;
+
+  --shadow-panel: 0 0 16px 0 rgba(17, 17, 26, 0.05);
+  --shadow-modal:
+    rgba(17, 17, 26, 0.1) 0px 8px 24px, rgba(17, 17, 26, 0.1) 0px 16px 56px,
+    rgba(17, 17, 26, 0.1) 0px 24px 80px;
+}
+
+/*
+  Tailwind v4 changed some defaults from v3. Keep the v3 behavior:
+  borders default to gray-200 (not currentColor) and buttons get a pointer cursor.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.Typewriter {
+  padding: --spacing(6);
+  color: var(--color-brand-primary);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-2xl);
+}
+
+.docs .active {
+  background-color: var(--color-neutral-200);
+
+  @variant dark {
+    background-color: var(--color-gray-700);
+  }
+}
