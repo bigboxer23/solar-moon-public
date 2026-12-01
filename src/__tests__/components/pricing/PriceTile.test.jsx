@@ -8,14 +8,14 @@ describe('PriceTile Component', () => {
     label2: 'month',
     label3: '(Most Popular)',
     count: 1,
-    setCount: jest.fn(),
+    setCount: vi.fn(),
     priceId: 'price_basic_monthly',
     price: 25,
-    checkoutClicked: jest.fn(),
+    checkoutClicked: vi.fn(),
   };
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('renders all pricing information correctly', () => {
@@ -54,7 +54,7 @@ describe('PriceTile Component', () => {
     const { container } = render(<PriceTile {...mockProps} />);
 
     const priceCard = container.firstChild;
-    expect(priceCard).toHaveClass('price', 'fade-in', 'grow-1');
+    expect(priceCard).toHaveClass('price', 'fade-in', 'grow');
     expect(priceCard).toHaveClass('m-3', 'mx-2', 'my-8', 'flex');
     expect(priceCard).toHaveClass(
       'rounded-lg',

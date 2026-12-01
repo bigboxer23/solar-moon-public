@@ -2,8 +2,8 @@ import { render, screen } from '@testing-library/react';
 
 import ConnectingSMADevices from '../../../components/docs/ConnectingSMADevices';
 
-// Mock react-router-dom
-jest.mock('react-router-dom', () => ({
+// Mock react-router
+vi.mock('react-router', () => ({
   Link: ({ children, to, className }) => (
     <a className={className} href={to}>
       {children}
@@ -12,48 +12,45 @@ jest.mock('react-router-dom', () => ({
 }));
 
 // Mock CopyButton component
-jest.mock('../../../components/common/CopyButton', () => {
-  return function MockCopyButton({ dataSrc, title }) {
+vi.mock('../../../components/common/CopyButton', () => ({
+  default: function MockCopyButton({ dataSrc, title }) {
     return (
       <button data-datasrc={dataSrc()} data-testid='copy-button' title={title}>
         Copy
       </button>
     );
-  };
-});
+  },
+}));
 
 // Mock AccessKeyStep component
-jest.mock('../../../components/docs/AccessKeyStep', () => {
-  return function MockAccessKeyStep() {
+vi.mock('../../../components/docs/AccessKeyStep', () => ({
+  default: function MockAccessKeyStep() {
     return <div data-testid='access-key-step'>Access Key Step Content</div>;
-  };
-});
+  },
+}));
 
 // Mock Step component
-jest.mock('../../../components/docs/Step', () => {
-  return function MockStep({ number, title, content }) {
+vi.mock('../../../components/docs/Step', () => ({
+  default: function MockStep({ number, title, content }) {
     return (
       <div data-testid={`step-${number}`} data-title={title}>
         <div data-testid={`step-${number}-title`}>{title}</div>
         <div data-testid={`step-${number}-content`}>{content}</div>
       </div>
     );
-  };
-});
+  },
+}));
 
 // Mock the SMA documentation images
-jest.mock(
-  '../../../assets/docs/connecting_sma/editingFTP.jpg',
-  () => 'mock-editingFTP.jpg',
-);
-jest.mock(
-  '../../../assets/docs/connecting_sma/FTPPage.jpg',
-  () => 'mock-FTPPage.jpg',
-);
-jest.mock(
-  '../../../assets/docs/connecting_sma/location.jpg',
-  () => 'mock-location.jpg',
-);
+vi.mock('../../../assets/docs/connecting_sma/editingFTP.jpg', () => ({
+  default: 'mock-editingFTP.jpg',
+}));
+vi.mock('../../../assets/docs/connecting_sma/FTPPage.jpg', () => ({
+  default: 'mock-FTPPage.jpg',
+}));
+vi.mock('../../../assets/docs/connecting_sma/location.jpg', () => ({
+  default: 'mock-location.jpg',
+}));
 
 describe('ConnectingSMADevices Component', () => {
   it('renders without crashing', () => {

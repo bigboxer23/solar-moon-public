@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 import AccessKeyStep from './AccessKeyStep';
 import Step from './Step';

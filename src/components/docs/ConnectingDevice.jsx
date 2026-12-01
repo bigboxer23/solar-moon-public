@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 import uploadChannel from '../../assets/upload-channel.jpg';
 import CopyButton from '../common/CopyButton';
@@ -76,7 +76,7 @@ export default function ConnectingDevice() {
               </ul>
               <img
                 alt='brand'
-                className='object-fill pe-5 ps-3 pt-4'
+                className='object-fill ps-3 pe-5 pt-4'
                 src={uploadChannel}
               />
             </div>

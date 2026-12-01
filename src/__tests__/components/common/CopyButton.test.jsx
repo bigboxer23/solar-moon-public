@@ -9,16 +9,16 @@ import {
 import CopyButton from '../../../components/common/CopyButton';
 
 // Mock the useCopyToClipboard hook
-jest.mock('usehooks-ts', () => ({
-  useCopyToClipboard: () => [null, jest.fn()],
+vi.mock('usehooks-ts', () => ({
+  useCopyToClipboard: () => [null, vi.fn()],
 }));
 
 describe('CopyButton Component', () => {
-  const mockDataSrc = jest.fn(() => 'test-data-to-copy');
+  const mockDataSrc = vi.fn(() => 'test-data-to-copy');
   const mockTitle = 'Copy test data';
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   it('renders copy button with title', () => {
@@ -51,7 +51,7 @@ describe('CopyButton Component', () => {
   });
 
   it('resets to initial state after timeout', async () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
 
     render(<CopyButton dataSrc={mockDataSrc} title={mockTitle} />);
 
@@ -60,15 +60,13 @@ describe('CopyButton Component', () => {
 
     // Fast-forward time by 1500ms and run all timers
     act(() => {
-      jest.runAllTimers();
+      vi.runAllTimers();
     });
 
-    await waitFor(() => {
-      const copyIcon = button.querySelector('svg:not([color="green"])');
-      expect(copyIcon).not.toHaveClass('opacity-0');
-    });
+    const copyIcon = button.querySelector('svg:not([color="green"])');
+    expect(copyIcon).not.toHaveClass('opacity-0');
 
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   it('applies correct CSS classes', () => {

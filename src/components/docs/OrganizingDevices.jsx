@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 import addDevice from '../../assets/docs/organizing/addDevice.jpg';
 import existingDevice from '../../assets/docs/organizing/existingDevice.jpg';
@@ -10,7 +10,7 @@ export default function OrganizingDevices() {
   return (
     <div>
       <div className='mb-8 flex text-2xl font-bold sm:text-4xl'>
-        Organizing devices into a 
+        Organizing devices into a{'\u00a0'}
         <span className='text-brand-primary'>site</span>
       </div>
       <div>
@@ -40,7 +40,7 @@ export default function OrganizingDevices() {
         <Step
           content={
             <div>
-              Navigate to manage 
+              Navigate to manage{'\u00a0'}
               <Link
                 className='text-brand-primary underline'
                 to='https://app.solarmoonanalytics.com/manage'
@@ -58,7 +58,7 @@ export default function OrganizingDevices() {
               Click on the site drop down and select New Site.
               <img
                 alt='brand'
-                className='object-fill pe-5 ps-3 pt-4'
+                className='object-fill ps-3 pe-5 pt-4'
                 src={newSiteDropDown}
               />
             </div>
@@ -74,7 +74,7 @@ export default function OrganizingDevices() {
               and stored with the site and associated devices.
               <img
                 alt='brand'
-                className='object-fill pe-5 ps-3 pt-4'
+                className='object-fill ps-3 pe-5 pt-4'
                 src={newSiteDialog}
               />
             </div>
@@ -99,7 +99,7 @@ export default function OrganizingDevices() {
                   button will show the device creation dialog.
                   <img
                     alt='brand'
-                    className='object-fill pb-8 pe-8 ps-3 pt-4'
+                    className='object-fill ps-3 pe-8 pt-4 pb-8'
                     src={addDevice}
                   />
                 </li>
@@ -115,7 +115,7 @@ export default function OrganizingDevices() {
                   move the device into the newly created site.
                   <img
                     alt='brand'
-                    className='object-fill pe-8 ps-3 pt-4'
+                    className='object-fill ps-3 pe-8 pt-4'
                     src={existingDevice}
                   />
                 </li>

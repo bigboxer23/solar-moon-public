@@ -2,19 +2,19 @@ import { render, screen } from '@testing-library/react';
 
 import DeviceData from '../../../components/docs/DeviceData';
 
-jest.mock('react-router-dom');
+vi.mock('react-router');
 
 // Mock Step component
-jest.mock('../../../components/docs/Step', () => {
-  return function MockStep({ title, content }) {
+vi.mock('../../../components/docs/Step', () => ({
+  default: function MockStep({ title, content }) {
     return (
       <div data-testid='step' data-title={title}>
         <h3>{title}</h3>
         <div>{content}</div>
       </div>
     );
-  };
-});
+  },
+}));
 
 describe('DeviceData Component', () => {
   it('renders without crashing', () => {

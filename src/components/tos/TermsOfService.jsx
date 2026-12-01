@@ -3,7 +3,7 @@ import React from 'react';
 function TermsOfService() {
   return (
     <main className='tos flex flex-col items-center bg-brand-primary-light dark:bg-gray-950'>
-      <div className='fade-in mx-2 my-8 max-w-[55rem] bg-white p-6 shadow-panel sm:mx-5 sm:rounded-lg sm:p-8 dark:bg-gray-800 dark:text-gray-100'>
+      <div className='fade-in mx-2 my-8 max-w-220 bg-white p-6 shadow-panel sm:mx-5 sm:rounded-lg sm:p-8 dark:bg-gray-800 dark:text-gray-100'>
         <div className='mb-8 flex flex-col items-center'>
           <div className='text-4xl font-bold'>Terms of Service</div>
           <div className='text-sm text-neutral-500'>
@@ -30,7 +30,7 @@ function TermsOfService() {
           <br />
           <br />
           <span className='text-lg font-bold text-brand-primary'>
-            PROPER USE 
+            PROPER USE{'\u00a0'}
           </span>{' '}
           Users agree to use Solar Moon Analytics in compliance with all
           applicable laws, rules and regulations, including any laws regarding
@@ -53,7 +53,7 @@ function TermsOfService() {
           <br />
           <br />
           <span className='text-lg font-bold text-brand-primary'>
-            COPYRIGHT POLICY 
+            COPYRIGHT POLICY{'\u00a0'}
           </span>{' '}
           Solar Moon Analytics LLC respects the intellectual property rights of
           others, and requests that users of the Solar Moon Analytics website
@@ -68,7 +68,7 @@ function TermsOfService() {
           <br />
           <br />
           <span className='text-lg font-bold text-brand-primary'>
-            PAYMENT TERMS 
+            PAYMENT TERMS{'\u00a0'}
           </span>{' '}
           Some Services are provided on a fee basis. You agree to pay Solar Moon
           Analytics LLC the fees for each Service you purchase or use in
@@ -85,7 +85,7 @@ function TermsOfService() {
           <br />
           <br />
           <span className='text-lg font-bold text-brand-primary'>
-            MODIFICATION OF FEES AND SERVICES 
+            MODIFICATION OF FEES AND SERVICES{'\u00a0'}
           </span>{' '}
           Solar Moon Analytics LLC reserves the right to modify, suspend or
           discontinue the use of Solar Moon Analytics for any reason without
@@ -100,7 +100,7 @@ function TermsOfService() {
           <br />
           <br />
           <span className='text-lg font-bold text-brand-primary'>
-            REFUNDS 
+            REFUNDS{'\u00a0'}
           </span>{' '}
           To apply for a refund, you need to get in touch with us and request
           the refund within the first 15 days of your original sign up and
@@ -110,7 +110,7 @@ function TermsOfService() {
           <br />
           <br />
           <span className='text-lg font-bold text-brand-primary'>
-            CHANGES 
+            CHANGES{'\u00a0'}
           </span>{' '}
           Solar Moon Analytics LLC reserves the right, at its sole discretion,
           to modify or replace any part of this Agreement. It is your
@@ -121,7 +121,7 @@ function TermsOfService() {
           <br />
           <br />
           <span className='text-lg font-bold text-brand-primary'>
-            GENERAL REPRESENTATION AND WARRANTY 
+            GENERAL REPRESENTATION AND WARRANTY{'\u00a0'}
           </span>
           You represent and warrant that (i) your use of Solar Moon Analytics
           will be in strict accordance with the Solar Moon Analytics LLC Privacy
@@ -136,7 +136,7 @@ function TermsOfService() {
           <br />
           <br />
           <span className='text-lg font-bold text-brand-primary'>
-            INDEMNIFICATION 
+            INDEMNIFICATION{'\u00a0'}
           </span>
           Users of Solar Moon Analytics agree to hold harmless and indemnify
           Solar Moon Analytics LLC and its affiliates, agents, officers and

@@ -2,11 +2,11 @@ import { render, screen } from '@testing-library/react';
 
 import OrganizingDevices from '../../../components/docs/OrganizingDevices';
 
-jest.mock('react-router-dom');
+vi.mock('react-router');
 
 // Mock Step component
-jest.mock('../../../components/docs/Step', () => {
-  return function MockStep({ number, title, content }) {
+vi.mock('../../../components/docs/Step', () => ({
+  default: function MockStep({ number, title, content }) {
     return (
       <div data-number={number} data-testid='step' data-title={title}>
         {number && <span>Step {number}: </span>}
@@ -14,8 +14,8 @@ jest.mock('../../../components/docs/Step', () => {
         <div>{content}</div>
       </div>
     );
-  };
-});
+  },
+}));
 
 describe('OrganizingDevices Component', () => {
   it('renders without crashing', () => {

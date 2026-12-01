@@ -2,17 +2,17 @@ import { render, screen } from '@testing-library/react';
 
 import GettingStarted from '../../../components/docs/GettingStarted';
 
-jest.mock('react-router-dom');
+vi.mock('react-router');
 
 // Mock child components
-jest.mock('../../../components/docs/AccessKeyStep', () => {
-  return function MockAccessKeyStep() {
+vi.mock('../../../components/docs/AccessKeyStep', () => ({
+  default: function MockAccessKeyStep() {
     return <div data-testid='access-key-step'>Access Key Step Content</div>;
-  };
-});
+  },
+}));
 
-jest.mock('../../../components/docs/Step', () => {
-  return function MockStep({ number, title, content }) {
+vi.mock('../../../components/docs/Step', () => ({
+  default: function MockStep({ number, title, content }) {
     return (
       <div data-number={number} data-testid='step' data-title={title}>
         <span>
@@ -21,8 +21,8 @@ jest.mock('../../../components/docs/Step', () => {
         <div>{content}</div>
       </div>
     );
-  };
-});
+  },
+}));
 
 describe('GettingStarted Component', () => {
   it('renders without crashing', () => {

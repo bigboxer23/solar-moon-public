@@ -20,6 +20,6 @@ amplifytools.xcconfig
 .secret-*
 **.sample
 .env
-package-lock.json
 yarn.lock
+.claude/
 #amplify-do-not-edit-end

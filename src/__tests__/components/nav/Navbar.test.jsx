@@ -2,11 +2,11 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import Navbar from '../../../components/nav/Navbar';
 
-// Mock react-router-dom
-const mockUseLocation = jest.fn();
-const mockUseMatch = jest.fn();
+// Mock react-router
+const mockUseLocation = vi.fn();
+const mockUseMatch = vi.fn();
 
-jest.mock('react-router-dom', () => ({
+vi.mock('react-router', () => ({
   NavLink: ({ children, to, className }) => {
     const isActive = to === mockUseLocation().pathname;
     const computedClassName =
@@ -22,7 +22,7 @@ jest.mock('react-router-dom', () => ({
 }));
 
 // Mock react-icons
-jest.mock('react-icons/fa', () => ({
+vi.mock('react-icons/fa', () => ({
   FaBars: ({ className, onClick }) => (
     <div className={className} data-testid='hamburger-menu' onClick={onClick}>
       ☰
@@ -30,7 +30,7 @@ jest.mock('react-icons/fa', () => ({
   ),
 }));
 
-jest.mock('react-icons/fa6', () => ({
+vi.mock('react-icons/fa6', () => ({
   FaXmark: ({ className, onClick }) => (
     <div className={className} data-testid='close-menu' onClick={onClick}>
       ✕
@@ -38,7 +38,7 @@ jest.mock('react-icons/fa6', () => ({
   ),
 }));
 
-jest.mock('react-icons/lu', () => ({
+vi.mock('react-icons/lu', () => ({
   LuSun: ({ className }) => (
     <div className={className} data-testid='sun-separator'>
       ☀
@@ -47,13 +47,13 @@ jest.mock('react-icons/lu', () => ({
 }));
 
 // Mock usehooks-ts
-jest.mock('usehooks-ts', () => ({
-  useOnClickOutside: jest.fn(),
+vi.mock('usehooks-ts', () => ({
+  useOnClickOutside: vi.fn(),
 }));
 
 // Mock classnames
-jest.mock('classnames', () => {
-  return jest.fn((...args) => {
+vi.mock('classnames', () => ({
+  default: vi.fn((...args) => {
     return args
       .filter(Boolean)
       .map((arg) => {
@@ -68,15 +68,15 @@ jest.mock('classnames', () => {
       })
       .join(' ')
       .trim();
-  });
-});
+  }),
+}));
 
 // Mock the logo
-jest.mock('../../../assets/logo.svg', () => 'mock-logo.svg');
+vi.mock('../../../assets/logo.svg', () => ({ default: 'mock-logo.svg' }));
 
 describe('Navbar Component', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     mockUseLocation.mockReturnValue({ pathname: '/' });
     mockUseMatch.mockReturnValue(null);
   });
@@ -209,7 +209,7 @@ describe('Navbar Component', () => {
     it('renders main navigation links', () => {
       render(<Navbar />);
 
-      const nav = screen.getAllByRole('navigation')[0];
+      const [nav] = screen.getAllByRole('navigation');
       expect(nav).toBeInTheDocument();
       expect(nav).toHaveClass('hidden', 'items-center', 'sm:flex');
 
@@ -274,7 +274,7 @@ describe('Navbar Component', () => {
     it('renders sign up/sign in link', () => {
       render(<Navbar />);
 
-      const signUpLink = screen.getAllByText('Sign up /Sign In')[0];
+      const [signUpLink] = screen.getAllByText('Sign up /Sign In');
       expect(signUpLink).toHaveAttribute(
         'href',
         'https://app.solarmoonanalytics.com',
@@ -326,7 +326,7 @@ describe('Navbar Component', () => {
       fireEvent.click(hamburgerButton);
 
       // Verify close button is visible (menu is open)
-      let closeButton = screen.getByTestId('close-menu');
+      const closeButton = screen.getByTestId('close-menu');
       expect(closeButton).toBeInTheDocument();
 
       // Then close it
@@ -362,7 +362,7 @@ describe('Navbar Component', () => {
     });
 
     it('renders all main navigation links in slide menu', () => {
-      const slideMenuNav = screen.getAllByRole('navigation')[1]; // Second nav is the slide menu
+      const [, slideMenuNav] = screen.getAllByRole('navigation'); // Second nav is the slide menu
 
       expect(slideMenuNav.querySelector('[href="/"]')).toBeInTheDocument();
       expect(slideMenuNav.querySelector('[href="/docs"]')).toBeInTheDocument();
@@ -378,7 +378,7 @@ describe('Navbar Component', () => {
     });
 
     it('applies correct styling to slide menu links', () => {
-      const slideMenuNav = screen.getAllByRole('navigation')[1];
+      const [, slideMenuNav] = screen.getAllByRole('navigation');
       const homeLink = slideMenuNav.querySelector('[href="/"]');
 
       // Home link is active on "/" path, so it should have active styling
@@ -410,7 +410,7 @@ describe('Navbar Component', () => {
     });
 
     it('applies correct flex layout to slide menu navigation', () => {
-      const slideMenuNav = screen.getAllByRole('navigation')[1];
+      const [, slideMenuNav] = screen.getAllByRole('navigation');
       expect(slideMenuNav).toHaveClass(
         'flex',
         'w-full',
@@ -501,14 +501,14 @@ describe('Navbar Component', () => {
       const navbar = container.querySelector('.Navbar');
       expect(navbar).toHaveClass(
         'flex',
-        'h-[4.5rem]',
+        'h-18',
         'w-full',
         'items-center',
         'justify-between',
         'border-b',
         'border-text-secondary',
         'bg-brand-primary-light',
-        'sm:h-[6.25rem]',
+        'sm:h-25',
         'dark:border-b-0',
         'dark:bg-gray-950',
         'dark:text-gray-100',
@@ -518,7 +518,7 @@ describe('Navbar Component', () => {
     it('shows desktop navigation only on larger screens', () => {
       render(<Navbar />);
 
-      const desktopNav = screen.getAllByRole('navigation')[0];
+      const [desktopNav] = screen.getAllByRole('navigation');
       expect(desktopNav).toHaveClass('hidden', 'sm:flex');
     });
 
@@ -539,7 +539,7 @@ describe('Navbar Component', () => {
     it('applies responsive spacing to navigation', () => {
       render(<Navbar />);
 
-      const nav = screen.getAllByRole('navigation')[0];
+      const [nav] = screen.getAllByRole('navigation');
       expect(nav).toHaveClass('sm:space-x-6', 'md:space-x-12', 'lg:space-x-10');
     });
   });
@@ -612,7 +612,7 @@ describe('Navbar Component', () => {
       expect(closeButton).toBeInTheDocument();
 
       // Menu navigation should be accessible
-      const slideMenuNav = screen.getAllByRole('navigation')[1];
+      const [, slideMenuNav] = screen.getAllByRole('navigation');
       expect(slideMenuNav).toBeInTheDocument();
     });
   });
@@ -661,7 +661,7 @@ describe('Navbar Component', () => {
     it('links to external app for sign up', () => {
       render(<Navbar />);
 
-      const signUpLink = screen.getAllByText('Sign up /Sign In')[0];
+      const [signUpLink] = screen.getAllByText('Sign up /Sign In');
       expect(signUpLink).toHaveAttribute(
         'href',
         'https://app.solarmoonanalytics.com',

@@ -2,68 +2,68 @@ import { render, screen } from '@testing-library/react';
 
 import App from '../App';
 
-jest.mock('react-router-dom');
+vi.mock('react-router');
 
 // Mock all child components to isolate App component structure
-jest.mock('../components/about/About', () => {
-  return function MockAbout() {
+vi.mock('../components/about/About', () => ({
+  default: function MockAbout() {
     return <div data-testid='about-page'>About Page</div>;
-  };
-});
+  },
+}));
 
-jest.mock('../components/account/AccountActivationError', () => {
-  return function MockAccountActivationError() {
+vi.mock('../components/account/AccountActivationError', () => ({
+  default: function MockAccountActivationError() {
     return <div data-testid='account-error-page'>Account Error Page</div>;
-  };
-});
+  },
+}));
 
-jest.mock('../components/account/AccountVerified', () => {
-  return function MockAccountVerified() {
+vi.mock('../components/account/AccountVerified', () => ({
+  default: function MockAccountVerified() {
     return <div data-testid='verified-page'>Account Verified Page</div>;
-  };
-});
+  },
+}));
 
-jest.mock('../components/docs/Docs', () => {
-  return function MockDocs() {
+vi.mock('../components/docs/Docs', () => ({
+  default: function MockDocs() {
     return <div data-testid='docs-page'>Docs Page</div>;
-  };
-});
+  },
+}));
 
-jest.mock('../components/Footer', () => {
-  return function MockFooter() {
+vi.mock('../components/Footer', () => ({
+  default: function MockFooter() {
     return <div data-testid='footer'>Footer</div>;
-  };
-});
+  },
+}));
 
-jest.mock('../components/home/Home', () => {
-  return function MockHome() {
+vi.mock('../components/home/Home', () => ({
+  default: function MockHome() {
     return <div data-testid='home-page'>Home Page</div>;
-  };
-});
+  },
+}));
 
-jest.mock('../components/nav/Navbar', () => {
-  return function MockNavbar() {
+vi.mock('../components/nav/Navbar', () => ({
+  default: function MockNavbar() {
     return <div data-testid='navbar'>Navbar</div>;
-  };
-});
+  },
+}));
 
-jest.mock('../components/pricing/PricingPage', () => {
-  return function MockPricingPage() {
+vi.mock('../components/pricing/PricingPage', () => ({
+  default: function MockPricingPage() {
     return <div data-testid='pricing-page'>Pricing Page</div>;
-  };
-});
+  },
+}));
 
-jest.mock('../components/tos/PrivacyPolicy', () => {
-  return function MockPrivacyPolicy() {
+vi.mock('../components/tos/PrivacyPolicy', () => ({
+  default: function MockPrivacyPolicy() {
     return <div data-testid='privacy-page'>Privacy Policy Page</div>;
-  };
-});
+  },
+}));
 
-jest.mock('../components/tos/TermsOfService', () => {
-  return function MockTermsOfService() {
+vi.mock('../components/tos/TermsOfService', () => ({
+  default: function MockTermsOfService() {
     return <div data-testid='tos-page'>Terms of Service Page</div>;
-  };
-});
+  },
+}));
 
 const renderApp = () => {
   return render(<App />);
